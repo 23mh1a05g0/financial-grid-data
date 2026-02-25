@@ -105,18 +105,24 @@ Each transaction record:
 }
 ```
 
+## 📊 Dataset Strategy
+
+To comply with GitHub’s 100MB file limit:
+
+The dataset is split into four chunks:
+
+public/
+ ├── transactions-part1.json
+ ├── transactions-part2.json
+ ├── transactions-part3.json
+ └── transactions-part4.json
+
+Each file ≈ 52MB
+Total dataset = 1,000,000 records
+
+This preserves full dataset integrity while remaining GitHub-compliant.
+
 ## License
 
 MIT
 
-While pushing the project to GitHub, the transactions.json file was not included because its size is 160+ MB, and GitHub only allows files up to 100 MB.
-
-To properly test the project, please follow these steps after cloning the repository:
-
-## Run: npm install
-
-## Run: npm run generate-data (This will generate the transactions.json file locally)
-
-## Then run: npm run dev or npm start to start the application
-
-The application will function exactly as intended once the data is generated locally.
